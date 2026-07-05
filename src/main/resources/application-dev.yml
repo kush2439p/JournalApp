@@ -1,0 +1,34 @@
+
+spring:
+  data:
+    mongodb:
+      uri: mongodb+srv://kushv619_db_user:FQqEdpuvWxq4QKhK@cluster0.xogh3e7.mongodb.net/?appName=Cluster0
+      database: journaldb
+      auto-index-creation: true
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: kushv619@gmail.com
+    password: rmrg tary shlx ycgh
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+
+server:
+  port: 8080
+  servlet:
+    context-path: /journal
+
+logging:
+  level:
+    net:
+      JournalApp:
+        journalApp: DEBUG
+
+weather:
+  api:
+    key: 4caa7abe6693c46af8e16fa2ffc519e2
