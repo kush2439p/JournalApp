@@ -2,7 +2,7 @@
 spring:
   data:
     mongodb:
-      uri: mongodb+srv://kushv619_db_user:FQqEdpuvWxq4QKhK@cluster0.xogh3e7.mongodb.net/?appName=Cluster0
+      uri:
       database: journaldb
       auto-index-creation: true
 
