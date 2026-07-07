@@ -20,8 +20,23 @@ public class WeatherService {
     @Autowired
     private RestTemplate restTemplate;
 
+    @Autowired
+    private RedisService redisService;
+
     public WeatherResponse getWeather(String city){
-        String finalAPI = appCache.appCache.get("weather_api").replace("<city>",city).replace("<apiKey>",apiKey);
+
+       WeatherResponse weatherResponse = redisService.get("whether_of_" + city,WeatherResponse.class);
+       if(weatherResponse!= null){
+           return weatherResponse;
+       }else{
+           String finalAPI = appCache.appCache.get("weather_api").replace("<city>",city).replace("<apiKey>",apiKey);
+           ResponseEntity<WeatherResponse> response = restTemplate.exchange(finalAPI, HttpMethod.GET,null,WeatherResponse.class);
+           WeatherResponse body = response.getBody();
+           if(body!= null){
+               redisService.set("weather_of_" + city,body,300l);
+           }
+           return body;
+       }
 
         //in case if we want to send post request although which isn't applicable to this api but if we want
         //to then we can say HttpMethod.POST , now with this post request we need to send our body but
@@ -35,8 +50,6 @@ public class WeatherService {
 //        //header and send in requestEntity section where we are sharing null currently .
 //        HttpEntity<User>httpEntity = new HttpEntity<>(user,httpHeaders);
 
-        ResponseEntity<WeatherResponse> response = restTemplate.exchange(finalAPI, HttpMethod.GET,null,WeatherResponse.class);
-        WeatherResponse body = response.getBody();
-        return body;
+
     }
 }
